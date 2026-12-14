@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Audit Obsidian Markdown in the browser. YAML frontmatter, wikilinks, and a safe diff that leaves body horizontal rules alone. Nothing is uploaded.">
+<title>VaultGuard — Obsidian vault auditor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <p class="brand">VaultGuard</p>
+  <h1>See a vault problem before it rewrites a note</h1>
+  <p class="privacy" id="privacy-note">100% local. Notes stay in this tab. The page cannot make network requests (<code>connect-src 'none'</code>). No account, no upload, no analytics.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Vault editor">
+    <div class="row">
+      <span class="label">Try a vault:</span>
+      <button class="chip" type="button" data-preset="messy">Messy Research Vault</button>
+      <button class="chip" type="button" data-preset="team">Team Knowledge Base</button>
+      <button class="chip" type="button" data-preset="clean">Clean Vault</button>
+    </div>
+    <div class="editor-head">
+      <div id="note-tabs" class="tabs" role="tablist" aria-label="Notes in this vault"></div>
+      <p id="active-path" class="path"></p>
+    </div>
+    <label class="label" for="note-editor">Paste or edit Markdown. A line of three dashes after the frontmatter is a horizontal rule and is left alone.</label>
+    <textarea id="note-editor" spellcheck="false" autocomplete="off" rows="16"></textarea>
+    <div id="drop-zone" class="drop">
+      <p>Drop <code>.md</code> files here, or choose files. <code>FileReader</code> reads them on this device. Nothing is uploaded.</p>
+      <input id="file-input" type="file" accept=".md,text/markdown,text/plain" multiple>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Audit dashboard">
+    <div class="summary" aria-live="polite">
+      <span id="health-score" class="score">100 / 100</span>
+      <span id="badge-error" class="badge error">0 Errors</span>
+      <span id="badge-warning" class="badge warning">0 Warnings</span>
+      <span id="badge-info" class="badge info">0 Info</span>
+    </div>
+    <div class="row">
+      <label class="label" for="filter-severity">Severity
+        <select id="filter-severity">
+          <option value="all">All</option>
+          <option value="error">Errors</option>
+          <option value="warning">Warnings</option>
+          <option value="info">Info</option>
+        </select>
+      </label>
+      <label class="label" for="filter-rule">Rule
+        <select id="filter-rule">
+          <option value="all">All rules</option>
+        </select>
+      </label>
+    </div>
+    <table id="findings-table" class="findings">
+      <caption class="sr-only">Audit findings</caption>
+      <thead><tr><th>Severity</th><th>Rule</th><th>File</th><th>Line</th><th>Message</th></tr></thead>
+      <tbody id="findings-body"></tbody>
+    </table>
+    <p id="findings-empty" class="empty" hidden>No findings.</p>
+  </section>
+
+  <section class="panel" aria-label="Safe auto-fix preview">
+    <h2>Safe auto-fix preview</h2>
+    <p class="note">The diff rewrites only a duplicate key, a slash date, a tag that still has a hash or capital letter, and a wikilink whose case matches exactly one note. An invalid date and a missing note stay put. Bytes after the closing frontmatter fence change only when a link on that line is retargeted.</p>
+    <div class="row">
+      <button id="btn-fix" class="btn" type="button">Preview safe fixes</button>
+      <span id="fix-status" class="note" role="status"></span>
+    </div>
+    <pre id="diff-preview" class="preview" aria-label="Unified diff"></pre>
+  </section>
+
+  <section class="panel" aria-label="Export">
+    <h2>Export report</h2>
+    <div class="row">
+      <button id="btn-download-md" class="btn" type="button">Download Markdown</button>
+      <button id="btn-download-json" class="btn" type="button">Download JSON</button>
+      <span id="export-status" class="note" role="status"></span>
+    </div>
+    <pre id="md-preview" class="preview" aria-label="Markdown report preview"></pre>
+  </section>
+
+  <section class="panel" id="pro" aria-label="Free and Pro">
+    <h2>Free on this page. Pro is $19 once, in the plugin.</h2>
+    <table class="price">
+      <thead><tr><th>What you can do</th><th>This page and Free Core</th><th>Pro, $19 once</th></tr></thead>
+      <tbody>
+        <tr><td>Broken wikilinks, headings, and block ids</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Orphan notes, orphan files, duplicate titles</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Duplicate keys, empty fields, invalid dates, tag form</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Safe diff on the notes in front of you</td><td>Yes, preview only</td><td>Whole vault, with a rollback file</td></tr>
+        <tr><td>Custom YAML schema rules</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Report file from inside Obsidian</td><td>Copy from this page</td><td>Markdown, CSV, and JSON</td></tr>
+      </tbody>
+    </table>
+    <p class="note">There is no checkout on this page. The $19 price and the Free versus Pro split are the ones published in the repository. This page does not ask you to pay.</p>
+    <p><a href="https://github.com/loaitayem/obsidian-vaultguard#free-vs-pro--network-disclosure">Pro details in the repository</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p id="footer-local"><strong>Local only.</strong> The audit is a plain script in this folder. It does not send note text, paths, or a license key anywhere.</p>
+  <p id="footer-ai"><strong>AI-assisted.</strong> This page and its tests were written with AI assistance. A finding is a deterministic check, not a promise that a vault is safe.</p>
+  <p>Why body <code>---</code> lines survive: <a href="https://dev.to/loaitayem/safely-replacing-yaml-frontmatter-in-nodejs-without-breaking-horizontal-rules-crlf-or--bj1">the frontmatter article</a>.</p>
+  <p id="footer-source">Plugin source: <a href="https://github.com/loaitayem/obsidian-vaultguard">github.com/loaitayem/obsidian-vaultguard</a></p>
+</footer>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
