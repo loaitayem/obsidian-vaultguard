@@ -1,0 +1,9 @@
+{
+  "id": "vaultguard-audit",
+  "name": "VaultGuard",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Audit vault links, orphan notes, attachments, and YAML frontmatter schemas with safe dry-run repairs.",
+  "author": "Fabroq",
+  "isDesktopOnly": false
+}

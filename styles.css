@@ -1,0 +1,30 @@
+/* VaultGuard — Scoped styles using Obsidian CSS variables */
+.vg-container,.vg-findings-list { display: flex; flex-direction: column; gap: var(--size-4-2); }
+.vg-container { gap: var(--size-4-3); padding: var(--size-4-3); color: var(--text-normal); font-size: var(--font-ui-small); }
+.vg-header,.vg-score-card,.vg-finding-top { display: flex; align-items: center; justify-content: space-between; gap: var(--size-4-2); }
+.vg-header { flex-wrap: wrap; padding-bottom: var(--size-4-2); border-bottom: 1px solid var(--background-modifier-border); }
+.vg-title-group { display: flex; align-items: center; gap: var(--size-4-2); }
+.vg-title { font-size: var(--font-ui-medium); font-weight: var(--font-semibold); color: var(--text-normal); }
+.vg-tier-badge { display: inline-block; padding: 2px 8px; border-radius: var(--radius-s); font-size: var(--font-ui-smaller); font-weight: var(--font-medium); background-color: var(--background-secondary); color: var(--text-muted); border: 1px solid var(--background-modifier-border); }
+.vg-tier-badge-pro { background-color: var(--interactive-accent); color: var(--text-on-accent); border-color: var(--interactive-accent); }
+.vg-score-card,.vg-stat-tile,.vg-disclosure-note,.vg-code-preview { background-color: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); padding: var(--size-4-2); }
+.vg-score-card { gap: var(--size-4-3); padding: var(--size-4-3); border-radius: var(--radius-m); }
+.vg-score-value { font-size: var(--h2-size); font-weight: var(--font-bold); line-height: 1.1; }
+.vg-score-good { color: var(--text-success); }
+.vg-score-warn,.vg-sev-warning { color: var(--text-warning); }
+.vg-score-bad,.vg-sev-error { color: var(--text-error); }
+.vg-score-meta,.vg-stat-tile { display: flex; flex-direction: column; gap: 2px; color: var(--text-muted); }
+.vg-actions,.vg-filters { display: flex; flex-wrap: wrap; gap: var(--size-4-2); align-items: center; }
+.vg-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--size-4-2); }
+.vg-stat-number { font-size: var(--font-ui-large); font-weight: var(--font-semibold); color: var(--text-normal); }
+.vg-stat-label,.vg-disclosure-note,.vg-finding-severity { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.vg-filter-input,.vg-filter-select { flex: 1 1 120px; min-width: 100px; }
+.vg-finding-item { display: flex; flex-direction: column; gap: 4px; padding: var(--size-4-2); border-radius: var(--radius-s); background-color: var(--background-primary); border: 1px solid var(--background-modifier-border); cursor: pointer; }
+.vg-finding-item:hover { background-color: var(--background-modifier-hover); }
+.vg-finding-file { font-weight: var(--font-medium); color: var(--text-normal); word-break: break-word; }
+.vg-finding-severity { padding: 1px 6px; border-radius: var(--radius-s); font-weight: var(--font-medium); text-transform: uppercase; background-color: var(--background-secondary); }
+.vg-sev-info,.vg-finding-message { color: var(--text-muted); word-break: break-word; }
+.vg-empty-state { padding: var(--size-4-4); text-align: center; color: var(--text-muted); border-radius: var(--radius-m); background-color: var(--background-secondary); }
+.vg-trend-bar { padding: var(--size-4-1) var(--size-4-2); font-size: var(--font-ui-smaller); color: var(--text-muted); background-color: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); }
+.vg-format-select { min-width: 96px; }
+.vg-code-preview { font-family: var(--font-monospace); font-size: var(--font-ui-smaller); white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto; }
