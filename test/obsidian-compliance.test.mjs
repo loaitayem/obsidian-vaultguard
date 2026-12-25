@@ -69,10 +69,10 @@ test('2. versions.json maps manifest.version to manifest.minAppVersion', () => {
   assert.equal(versions[manifest.version], manifest.minAppVersion);
 });
 
-test('3. LICENSE exists and contains standard MIT license text', () => {
+test('3. LICENSE exists and contains our license text', () => {
   const license = fs.readFileSync(path.join(ROOT_DIR, 'LICENSE'), 'utf8');
-  assert.match(license, /MIT License/);
-  assert.match(license, /Permission is hereby granted, free of charge/);
+  assert.match(license, /Free to use, not to resell/);
+  assert.match(license, /Copyright \(c\) 2026 FABROQ LLC/);
 });
 
 test('4. package.json declares build & test scripts with zero external dependencies and zero node_modules', () => {

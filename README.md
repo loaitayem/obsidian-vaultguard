@@ -51,4 +51,4 @@ Before publishing a release, follow [POLAR-SETUP.md](./POLAR-SETUP.md) to replac
 
 ## License
 
-[MIT](./LICENSE)
+[Free to use, not to resell](./LICENSE)

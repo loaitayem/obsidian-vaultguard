@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Audit vault links, orphan notes, attachments, and YAML frontmatter schemas with safe dry-run repairs.",
   "main": "main.js",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.mjs"
